@@ -1,0 +1,33 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "TransientDocumentsData",
+  "namespace" : "com.axonivy.connector.adobe.acrobat.sign.connector",
+  "fields" : [ {
+    "name" : "file",
+    "type" : "java.io.File",
+    "modifiers" : [ ]
+  }, {
+    "name" : "id",
+    "modifiers" : [ ]
+  }, {
+    "name" : "error",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError",
+    "modifiers" : [ ]
+  }, {
+    "name" : "upload",
+    "type" : "com.axonivy.connector.adobe.acrobat.sign.connector.rest.UploadWrapper",
+    "modifiers" : [ ]
+  }, {
+    "name" : "files",
+    "type" : "java.util.List<java.io.File>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "ids",
+    "type" : "java.util.List<String>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "uploadWrappers",
+    "type" : "java.util.List<com.axonivy.connector.adobe.acrobat.sign.connector.rest.UploadWrapper>",
+    "modifiers" : [ ]
+  } ]
+}

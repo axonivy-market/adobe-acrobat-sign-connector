@@ -2,11 +2,10 @@ package com.axonivy.connector.adobe.acrobat.sign.connector.auth.oauth;
 
 import java.util.Optional;
 
-import javax.ws.rs.client.WebTarget;
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.Response;
 
-import ch.ivyteam.ivy.rest.client.FeatureConfig;
-import ch.ivyteam.ivy.rest.client.oauth2.uri.OAuth2UriProvider;
+import ch.ivyteam.ivy.rest.client.feature.FeatureConfig;
 
 /**
  * Requests a OAuth2 bearer access token
@@ -27,7 +26,7 @@ public interface OAuth2TokenRequester {
 	public static class AuthContext {
 		/**
 		 * JAX-RS client pre-configured to call the accessToken URI defined by
-		 * {@link OAuth2UriProvider#getTokenUri()}
+		 * {@link ch.ivyteam.ivy.rest.client.oauth2.uri.OAuth2UriProvider#getTokenUri()}
 		 */
 		public final WebTarget target;
 

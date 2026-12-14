@@ -1,0 +1,54 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "AgreementsData",
+  "namespace" : "com.axonivy.connector.adobe.acrobat.sign.connector",
+  "fields" : [ {
+    "name" : "agreementCreation",
+    "type" : "api.rest.v6.client.AgreementCreationInfo",
+    "modifiers" : [ ]
+  }, {
+    "name" : "error",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError",
+    "modifiers" : [ ]
+  }, {
+    "name" : "agreementCreationResponse",
+    "type" : "api.rest.v6.client.AgreementCreationResponse",
+    "modifiers" : [ ]
+  }, {
+    "name" : "agreementId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "agreementInfo",
+    "type" : "api.rest.v6.client.AgreementInfo",
+    "modifiers" : [ ]
+  }, {
+    "name" : "signingUrls",
+    "type" : "java.util.List<api.rest.v6.client.SigningUrlResponseSigningUrlSetInfos>",
+    "modifiers" : [ ]
+  }, {
+    "name" : "frameParent",
+    "modifiers" : [ ]
+  }, {
+    "name" : "documents",
+    "type" : "api.rest.v6.client.AgreementDocuments",
+    "modifiers" : [ ]
+  }, {
+    "name" : "documentId",
+    "modifiers" : [ ]
+  }, {
+    "name" : "download",
+    "type" : "com.axonivy.connector.adobe.acrobat.sign.connector.rest.DownloadResult",
+    "modifiers" : [ ]
+  }, {
+    "name" : "filename",
+    "modifiers" : [ ]
+  }, {
+    "name" : "asFileOption",
+    "type" : "Boolean",
+    "modifiers" : [ ]
+  }, {
+    "name" : "formFieldPutInfo",
+    "type" : "api.rest.v6.client.FormFieldPutInfo",
+    "modifiers" : [ ]
+  } ]
+}

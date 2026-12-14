@@ -5,15 +5,15 @@ import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.Optional;
 
-import javax.ws.rs.Priorities;
-import javax.ws.rs.client.Entity;
-import javax.ws.rs.core.Feature;
-import javax.ws.rs.core.FeatureContext;
-import javax.ws.rs.core.MultivaluedHashMap;
-import javax.ws.rs.core.MultivaluedMap;
-import javax.ws.rs.core.Response;
-import javax.ws.rs.core.UriBuilder;
-import javax.ws.rs.core.UriBuilderException;
+import jakarta.ws.rs.Priorities;
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.Feature;
+import jakarta.ws.rs.core.FeatureContext;
+import jakarta.ws.rs.core.MultivaluedHashMap;
+import jakarta.ws.rs.core.MultivaluedMap;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriBuilder;
+import jakarta.ws.rs.core.UriBuilderException;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -25,7 +25,7 @@ import com.axonivy.connector.adobe.acrobat.sign.connector.util.Constants;
 
 import ch.ivyteam.ivy.bpm.error.BpmPublicErrorBuilder;
 import ch.ivyteam.ivy.environment.Ivy;
-import ch.ivyteam.ivy.rest.client.FeatureConfig;
+import ch.ivyteam.ivy.rest.client.feature.FeatureConfig;
 import ch.ivyteam.ivy.rest.client.oauth2.OAuth2RedirectErrorBuilder;
 import ch.ivyteam.ivy.rest.client.oauth2.uri.OAuth2CallbackUriBuilder;
 
@@ -45,7 +45,7 @@ public class OAuth2Feature implements Feature {
 
 	@Override
 	public boolean configure(FeatureContext context) {
-		var config = new FeatureConfig(context.getConfiguration(), OAuth2Feature.class);
+		var config = FeatureConfig.of(context.getConfiguration(), OAuth2Feature.class);
 		String intKey = config.read(Property.AUTH_INTEGRATION_KEY).orElse("");
 
 		// use oauth if integration key is blank, property comes as defined (${ivy.var
