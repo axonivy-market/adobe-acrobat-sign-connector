@@ -30,8 +30,10 @@
 					<div class="ui-fluid ">
 						<div class="p-field p-grid p-align-baseline">
 							<div class="p-col-12 p-md-12">
-								<p:fileUpload listener="#{logic.handleFilesUpload}" mode="simple" dragDropSupport="false"
-				                      multiple="true" update="pdfFiles" skinSimple="true" auto="true" allowTypes="/(\.|\/)(pdf)$/" />
+								<p:fileUpload listener="#{logic.handleFilesUpload}" mode="simple" dragDrop="false"
+									multiple="true" update="pdfFiles" skinSimple="true" auto="true" accept=".pdf">
+									<p:validateFile allowTypes="/(\.|\/)(pdf)$/" />
+								</p:fileUpload>
 							</div>
 							<div class="p-col-12 p-md-12">
 								<p:dataTable id="filesTable"

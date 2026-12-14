@@ -374,7 +374,7 @@
             " ",
             "for(UploadedFile file : param.event.getFiles().getFiles()) {",
             "  String fileName = file.getFileName();",
-            "  File ivyFile = new File(\"/\" + fileName, true);",
+            "  File ivyFile = new File(fileName, true);",
             "  ivyFile.writeBinary(file.getContent());",
             "  out.files.add(ivyFile.getJavaFile());",
             "}"
