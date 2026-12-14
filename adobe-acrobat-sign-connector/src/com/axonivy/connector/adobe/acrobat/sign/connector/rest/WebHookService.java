@@ -13,9 +13,8 @@ import jakarta.ws.rs.core.Response.Status;
 
 import org.apache.commons.lang3.StringUtils;
 
-import com.fasterxml.jackson.databind.JsonNode;
-
 import ch.ivyteam.ivy.environment.Ivy;
+import tools.jackson.databind.JsonNode;
 
 /**
  * REST service for Adobe Sign WebHook communication. This service provides methods for verification and to receive notifications.
