@@ -53,12 +53,13 @@
         "signature" : "oauthResume",
         "input" : {
           "params" : [
-            { "name" : "code", "type" : "String", "desc" : "" }
+            { "name" : "code", "type" : "String", "desc" : "" },
+            { "name" : "state", "type" : "String", "desc" : "" }
           ],
           "map" : { },
           "code" : [
             "import com.axonivy.connector.adobe.acrobat.sign.connector.service.AdminSetupService;",
-            "AdminSetupService.getNewAccessToken(param.code);"
+            "AdminSetupService.resumeOAuth(param.code, param.state);"
           ]
         },
         "request" : {

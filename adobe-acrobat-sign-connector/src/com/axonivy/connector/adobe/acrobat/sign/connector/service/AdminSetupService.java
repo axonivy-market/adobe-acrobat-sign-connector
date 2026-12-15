@@ -3,6 +3,7 @@ package com.axonivy.connector.adobe.acrobat.sign.connector.service;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.Instant;
 import java.util.Map;
 
 import jakarta.ws.rs.client.Client;
@@ -24,8 +25,10 @@ import com.axonivy.connector.adobe.acrobat.sign.connector.auth.oauth.Token;
 import com.axonivy.connector.adobe.acrobat.sign.connector.auth.oauth.VarTokenStore;
 import com.axonivy.connector.adobe.acrobat.sign.connector.enums.AdobeVariable;
 
+import ch.ivyteam.ivy.application.project.Project;
 import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.request.EngineUriResolver;
+import ch.ivyteam.ivy.security.ISession;
 
 public class AdminSetupService {
 	private static final String OAUTH_RESUME_START_FRIENDLY_PATH = "Setup/AdminSetup/oauthResume.ivp";
@@ -82,18 +85,22 @@ public class AdminSetupService {
 				.queryParam("response_type", "code")
 				.queryParam("client_id", clientId)
 				.queryParam("scope", scope)
+				.queryParam("state", OAuthState.issue(ISession.current(), Project.current().id(), Instant.now()))
 				.build();
 		PrimeFaces.current().executeScript("window.open('" + uri.toString() + "', '_top')");
 	}
 
-	/**
-	 * Tries to get the OAuth access token with given code and parameters loaded.
-	 * Stores the token in the Variable {@link AdobeVariable#OAUTH_TOKEN}
-	 *
-	 * @param authCode
-	 * @throws URISyntaxException
-	 */
-	public static void getNewAccessToken(String authCode) throws URISyntaxException {
+	public static void resumeOAuth(String authCode, String state) throws URISyntaxException {
+		if (!OAuthState.consume(ISession.current(), Project.current().id(), state, Instant.now())) {
+			Ivy.log().warn("Adobe OAuth callback rejected. Restart authorization from Admin Setup.");
+			return;
+		}
+		if (authCode != null && !authCode.isBlank()) {
+			exchangeAuthorizationCode(authCode);
+		}
+	}
+
+	private static void exchangeAuthorizationCode(String authCode) throws URISyntaxException {
 		var clientId = AdobeVariable.CLIENT_ID.getValue();
 		var clientSecret = AdobeVariable.CLIENT_SECRET.getValue();
 		UriBuilder tokenBaseUri = UriBuilder.fromUri(new URI(AdobeVariable.BASE_URI.getValue()));

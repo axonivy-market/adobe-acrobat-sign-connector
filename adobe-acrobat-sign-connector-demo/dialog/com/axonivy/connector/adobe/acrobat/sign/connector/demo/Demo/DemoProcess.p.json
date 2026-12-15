@@ -141,7 +141,7 @@
         "call" : {
           "map" : {
             "param.agreementId" : "in.agreementId",
-            "param.frameParent" : "ivy.html.applicationHomeLink().getAbsolute()"
+            "param.frameParent" : "ivy.html.appHomeLink().getAbsolute()"
           }
         },
         "output" : {
@@ -345,7 +345,7 @@
         "call" : {
           "map" : {
             "param.agreementId" : "in.agreementId",
-            "param.frameParent" : "ivy.html.applicationHomeLink().getAbsolute()"
+            "param.frameParent" : "ivy.html.appHomeLink().getAbsolute()"
           }
         },
         "output" : {
