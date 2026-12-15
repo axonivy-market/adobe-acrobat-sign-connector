@@ -119,7 +119,7 @@ Adobe API doc Referenzen für OAuth
 ##### OAuth-API-Anwendung einrichten
 Eine API-Anwendung muss im Adobe Sign-Administratorkonto eingerichtet werden,
 bevor OAuth im Konnektor konfiguriert werden kann.
- 1. Geh zu Ihrer Adobe Sign-Kontoseite: https://secure.adobesign.com/account/
+ 1. Geh zu Deiner Adobe Sign-Kontoseite: https://secure.adobesign.com/account/
  2. Geh zu „ **“ (API-Anwendungen) und konfiguriere„** “ (API-Anwendungen).
     ![api-applications](images/oauth1.png)
  3. Erstelle eine neue API-Anwendung. Lege den Namen, den Anzeigenamen und die
@@ -128,13 +128,13 @@ bevor OAuth im Konnektor konfiguriert werden kann.
     die Seite „Admin Setup” (Admin-Einrichtung) des Konnektors. a. Anwendungs-ID
     = `adobeAcrobatSignConnector.clientId` b. Passwort =
     `adobeAcrobatSignConnector.clientSecret`![application-detail](images/oauth3.png)
-5. Öffne **Konfigurieren Sie OAuth für Ihre Anwendung** a. Kopiere **Redirect
-   URI** aus der Admin-Einrichtungsseite des Konnektors und fügen ihn in die
-   Anwendungskonfiguration ein. b. Aktiviere die Berechtigungen, die von dieser
-   Anwendung angefordert werden können. ![application-oauth](images/oauth4.png)
+5. Open **Configure OAuth for Application** for your application a. Copy
+   **Redirect URI** from connector's Admin Setup Page and paste it to the
+   Application Configuration b. Enable permissions that can be requested from
+   this Application ![application-oauth](images/oauth4.png)
 
 ##### Variablen und Admin-Einrichtungsseite für OAuth-Beschreibung
-| Variablen Name                              | Beschreibung                                                                                                                                                                                                                                                        | Beispiel                                                                                                                                                                                                                                                         |
+| Variablenname                               | Beschreibung                                                                                                                                                                                                                                                        | Beispiel                                                                                                                                                                                                                                                         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | adobeAcrobatSignConnector.baseUri           | Basis-URI zum Abrufen der Zugriffs- und Aktualisierungszugriffstoken (ohne den Teil `/token` oder `/refresh` )                                                                                                                                                      | `https://api.eu2.adobesign.com/oauth/v2`                                                                                                                                                                                                                         |
 | adobeAcrobatSignConnector.authenticationUri | URL für die Autorisierungsanfrage (:exclamation:unterscheidet sich von der Token-URL)                                                                                                                                                                               | `https://secure.eu2.adobesign.com/public/oauth/v2`                                                                                                                                                                                                               |
